@@ -1,0 +1,9 @@
+digraph Save {
+ graph [rankdir=LR, bgcolor="white", pad="0.20", nodesep="0.28", ranksep="0.35", fontname="DejaVu Sans", label="Шифрование при сохранении базы", labelloc=t, fontsize=22];
+ node [shape=box, style="rounded,filled", fillcolor="#f7f9fc", color="#4c5c70", fontname="DejaVu Sans", fontsize=18, margin="0.16,0.12"];
+ edge [fontname="DejaVu Sans", fontsize=14, color="#48576a", arrowsize=0.9];
+ a [label="Сериализация журнала\n+ случайный ключ AES/HMAC\n(RAND_bytes) и IV",shape=oval,fillcolor="#e9f4e9"];
+ b [label="AES-256-CBC\nшифрование базы;\nRSA-OAEP — защита ключа"];
+ c [label="HMAC-SHA-256\n+ атомарная запись *.enc\nбез открытой базы",shape=oval,fillcolor="#e9f4e9"];
+ a->b->c;
+}

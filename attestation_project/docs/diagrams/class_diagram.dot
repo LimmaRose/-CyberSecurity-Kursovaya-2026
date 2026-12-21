@@ -1,0 +1,27 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.65", splines=ortho, fontname="DejaVu Sans", label="Диаграмма классов программного средства", labelloc=t, fontsize=18];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=10];
+  edge [fontname="DejaVu Sans", fontsize=9, arrowsize=0.8];
+  Person [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e8eef8"><B>Person (abstract)</B></TD></TR><TR><TD ALIGN="LEFT"># fullName : string</TD></TR><TR><TD ALIGN="LEFT">+ fullName() : string</TD></TR><TR><TD ALIGN="LEFT">+ role() : string {virtual}</TD></TR></TABLE> >];
+  Student [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e8eef8"><B>Student</B></TD></TR><TR><TD ALIGN="LEFT">- admissionYear : int</TD></TR><TR><TD ALIGN="LEFT">- group : string</TD></TR><TR><TD ALIGN="LEFT">- recordBook : string</TD></TR><TR><TD ALIGN="LEFT">- institute : string</TD></TR><TR><TD ALIGN="LEFT">- department : string</TD></TR><TR><TD ALIGN="LEFT">+ role() : string</TD></TR></TABLE> >];
+  Teacher [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e8eef8"><B>Teacher</B></TD></TR><TR><TD ALIGN="LEFT">- position : string</TD></TR><TR><TD ALIGN="LEFT">- subdivision : string</TD></TR><TR><TD ALIGN="LEFT">+ role() : string</TD></TR></TABLE> >];
+  Kafedra [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#eef6ec"><B>Kafedra</B></TD></TR><TR><TD ALIGN="LEFT">- alias : string</TD></TR><TR><TD ALIGN="LEFT">- name : string</TD></TR><TR><TD ALIGN="LEFT">+ getAlias() : string</TD></TR></TABLE> >];
+  Subject [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#eef6ec"><B>Subject</B></TD></TR><TR><TD ALIGN="LEFT">- name : string</TD></TR><TR><TD ALIGN="LEFT">- department : string</TD></TR></TABLE> >];
+  Date [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#fff3df"><B>Date</B></TD></TR><TR><TD ALIGN="LEFT">- iso : string</TD></TR><TR><TD ALIGN="LEFT">+ valid() : bool</TD></TR></TABLE> >];
+  Result [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#fff3df"><B>Result</B></TD></TR><TR><TD ALIGN="LEFT">- id : uint32</TD></TR><TR><TD ALIGN="LEFT">- studentBook : string</TD></TR><TR><TD ALIGN="LEFT">- teacher fields</TD></TR><TR><TD ALIGN="LEFT">- discipline : string</TD></TR><TR><TD ALIGN="LEFT">- semester : int</TD></TR><TR><TD ALIGN="LEFT">- type : AssessmentType</TD></TR><TR><TD ALIGN="LEFT">- date : Date</TD></TR><TR><TD ALIGN="LEFT">- grade : int</TD></TR><TR><TD ALIGN="LEFT">+ debt() : bool</TD></TR></TABLE> >];
+  Enrollment [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#fff3df"><B>Enrollment</B></TD></TR><TR><TD ALIGN="LEFT">- studentBook : string</TD></TR><TR><TD ALIGN="LEFT">- discipline : string</TD></TR><TR><TD ALIGN="LEFT">- semester : int</TD></TR></TABLE> >];
+  Journal [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e9f4f3"><B>Journal</B></TD></TR><TR><TD ALIGN="LEFT">- students : vector&lt;Student&gt;</TD></TR><TR><TD ALIGN="LEFT">- teachers : vector&lt;Teacher&gt;</TD></TR><TR><TD ALIGN="LEFT">- subjects : vector&lt;Subject&gt;</TD></TR><TR><TD ALIGN="LEFT">- enrollments : vector&lt;Enrollment&gt;</TD></TR><TR><TD ALIGN="LEFT">- results : vector&lt;Result&gt;</TD></TR><TR><TD ALIGN="LEFT">+ addStudent()</TD></TR><TR><TD ALIGN="LEFT">+ addResult()</TD></TR><TR><TD ALIGN="LEFT">+ editGrade()</TD></TR><TR><TD ALIGN="LEFT">+ removeResult()</TD></TR><TR><TD ALIGN="LEFT">+ debts()</TD></TR><TR><TD ALIGN="LEFT">+ goodStudents()</TD></TR><TR><TD ALIGN="LEFT">+ statement()</TD></TR></TABLE> >];
+  IStorage [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e8eef8"><B>IStorage (interface)</B></TD></TR><TR><TD ALIGN="LEFT">+ save(Journal)</TD></TR><TR><TD ALIGN="LEFT">+ load() : Journal</TD></TR></TABLE> >];
+  EncryptedStorage [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#e9f4f3"><B>EncryptedBinaryStorage</B></TD></TR><TR><TD ALIGN="LEFT">- dbPath : path</TD></TR><TR><TD ALIGN="LEFT">- keyPaths : path</TD></TR><TR><TD ALIGN="LEFT">- passphrase : string</TD></TR><TR><TD ALIGN="LEFT">+ save()</TD></TR><TR><TD ALIGN="LEFT">+ load()</TD></TR></TABLE> >];
+  Person -> Student [arrowhead=empty]; Person -> Teacher [arrowhead=empty];
+  Student -> Result [label="1 to many", arrowhead=none, style=dashed];
+  Teacher -> Result [label="conducts", arrowhead=none, style=dashed];
+  Subject -> Result [label="discipline", arrowhead=none, style=dashed];
+  Kafedra -> Subject [label="belongs to", arrowhead=none, style=dashed];
+  Date -> Result [label="date", arrowhead=none, style=dashed];
+  Journal -> Student [dir=both, arrowtail=odiamond, arrowhead=none];
+  Journal -> Result [dir=both, arrowtail=odiamond, arrowhead=none];
+  Journal -> Enrollment [dir=both, arrowtail=odiamond, arrowhead=none];
+  EncryptedStorage -> IStorage [arrowhead=empty, style=solid];
+  EncryptedStorage -> Journal [label="serializes", style=dashed, arrowhead=vee];
+}

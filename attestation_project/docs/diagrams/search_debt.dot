@@ -1,0 +1,21 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="white", pad="0.35", nodesep="0.38", ranksep="0.48", fontname="DejaVu Sans", label="Выборка № 1. Поиск академической задолженности", labelloc=t, fontsize=18];
+ node [shape=box, style="rounded,filled", fillcolor="#f7f9fc", color="#4c5c70", fontname="DejaVu Sans", fontsize=12, margin="0.18,0.12"];
+ edge [fontname="DejaVu Sans", fontsize=10, color="#48576a", arrowsize=0.8];
+ st [label="Начало",shape=oval,fillcolor="#e9f4e9"];
+ q [label="Ввести наименование дисциплины"];
+ init [label="Получить назначения студентам\nпо выбранной дисциплине"];
+ loop [label="Взять следующее назначение\n(студент, дисциплина, семестр)"];
+ find [label="Найти результат по студенту,\nдисциплине и семестру"];
+ test [label="Результат отсутствует\nили оценка 2 / «не зачтено»?",shape=diamond,fillcolor="#fff3df"];
+ add [label="Добавить студента в список\nс указанием причины задолженности"];
+ next [label="Перейти к следующему назначению"];
+ more [label="Есть еще назначения?",shape=diamond,fillcolor="#fff3df"];
+ out [label="Вывести список задолжников\nили сообщение об отсутствии задолженности"];
+ end [label="Конец",shape=oval,fillcolor="#f8eaea"];
+ st->q->init->loop->find->test;
+ test->add[label="да"]; test->next[label="нет"];
+ add->next; next->more;
+ more->loop[label="да",constraint=false]; more->out[label="нет"];
+ out->end;
+}

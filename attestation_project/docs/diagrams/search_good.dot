@@ -1,0 +1,21 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="white", pad="0.35", nodesep="0.38", ranksep="0.48", fontname="DejaVu Sans", label="Выборка № 2. Успеваемость за две последние сессии", labelloc=t, fontsize=18];
+ node [shape=box, style="rounded,filled", fillcolor="#f7f9fc", color="#4c5c70", fontname="DejaVu Sans", fontsize=12, margin="0.18,0.12"];
+ edge [fontname="DejaVu Sans", fontsize=10, color="#48576a", arrowsize=0.8];
+ st [label="Начало",shape=oval,fillcolor="#e9f4e9"];
+ sem [label="Определить два наибольших\nномера семестра в базе"];
+ students [label="Получить список студентов\nи начать перебор"];
+ check [label="Для текущего студента проверить\nрезультаты в обоих семестрах"];
+ test [label="Есть результаты в обеих сессиях\nи все оценки — 4 или 5\n(зачет — только «зачтено»)?",shape=diamond,fillcolor="#fff3df"];
+ add [label="Добавить студента в список\nего учебной группы"];
+ skip [label="Не включать студента\nв выборку"];
+ next [label="Перейти к следующему студенту"];
+ more [label="Есть еще студенты?",shape=diamond,fillcolor="#fff3df"];
+ out [label="Вывести список студентов\nс группировкой по учебным группам"];
+ end [label="Конец",shape=oval,fillcolor="#f8eaea"];
+ st->sem->students->check->test;
+ test->add[label="да"]; test->skip[label="нет"];
+ add->next; skip->next; next->more;
+ more->check[label="да",constraint=false]; more->out[label="нет"];
+ out->end;
+}

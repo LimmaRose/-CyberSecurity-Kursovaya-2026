@@ -1,0 +1,2 @@
+test_output/integration_verified/attestation.enc: data
+600 test_output/integration_verified/keys/rsa_private.pem

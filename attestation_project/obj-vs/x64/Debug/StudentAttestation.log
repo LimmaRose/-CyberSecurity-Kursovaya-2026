@@ -1,0 +1,2 @@
+﻿  main.cpp
+D:\Users\Анастасия\Downloads\kursavaya\attestation_project\src\main.cpp(21,10): fatal  error C1083: Не удается открыть файл включение: openssl/evp.h: No such file or directory,

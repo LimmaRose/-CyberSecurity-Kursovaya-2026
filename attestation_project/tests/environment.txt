@@ -1,0 +1,5 @@
+
+OPENSSL_LIB_VERSION=3.5.7
+COMPILER=g++ (Debian 14.2.0-19) 14.2.0
+CMAKE=cmake version 3.31.6
+ARCH=x86_64

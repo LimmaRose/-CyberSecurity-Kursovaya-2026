@@ -1,0 +1,28 @@
+digraph Crypto {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.32", ranksep="0.55", fontname="DejaVu Sans", label="Защита бинарной базы данных", labelloc=t, fontsize=18, compound=true];
+  node [shape=box, style="rounded,filled", fillcolor="#f7f9fc", color="#4c5c70", fontname="DejaVu Sans", fontsize=12, margin="0.18,0.12"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#48576a", arrowsize=0.8];
+  subgraph cluster_save {
+    label="Сохранение"; color="#91a3b8"; style="rounded"; fontname="DejaVu Sans"; fontsize=14;
+    s0 [label="Сериализация журнала\nв бинарный буфер\n(в памяти)", shape=oval, fillcolor="#e9f4e9"];
+    s1 [label="RAND_bytes\nмастер-ключ 32 Б AES\n+ 32 Б HMAC и IV 16 Б"];
+    s2 [label="AES-256-CBC\nшифрование буфера"];
+    s3 [label="RSA-4096 OAEP-SHA256\nзащита мастер-ключа\nоткрытым RSA-ключом"];
+    s4 [label="HMAC-SHA-256\nконтроль целостности"];
+    s5 [label="Атомарная запись\nконтейнера *.enc\n(без открытого файла)", shape=oval, fillcolor="#e9f4e9"];
+    s0 -> s1 -> s2 -> s3 -> s4 -> s5;
+  }
+  subgraph cluster_load {
+    label="Загрузка"; color="#91a3b8"; style="rounded"; fontname="DejaVu Sans"; fontsize=14;
+    l0 [label="Чтение контейнера\n*.enc", shape=oval, fillcolor="#e9f4e9"];
+    l1 [label="RSA-OAEP\nвосстановить мастер-ключ\nзакрытым ключом"];
+    l2 [label="Проверить\nHMAC-SHA-256", shape=diamond, fillcolor="#fff3df"];
+    l3 [label="AES-256-CBC\nрасшифровать буфер"];
+    l4 [label="Проверить формат\nи загрузить журнал\nв оперативную память", shape=oval, fillcolor="#e9f4e9"];
+    lerr [label="Отказ: файл изменен,\nповрежден или неверный ключ", fillcolor="#f8eaea"];
+    l0 -> l1 -> l2;
+    l2 -> l3 [label="HMAC верен"];
+    l2 -> lerr [label="не совпадает"];
+    l3 -> l4;
+  }
+}

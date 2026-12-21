@@ -1,0 +1,29 @@
+digraph G {
+ graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.6", fontname="DejaVu Sans", label="Схемы алгоритмов трех задач информационного поиска", labelloc=t, fontsize=18];
+ node [shape=box, style="rounded,filled", fillcolor="#f7f9fc", color="#4c5c70", fontname="DejaVu Sans", fontsize=9, margin="0.12,0.08"];
+ edge [fontname="DejaVu Sans", fontsize=8, color="#48576a", arrowsize=0.7];
+ subgraph cluster1 { label="Выборка № 1 — академическая задолженность"; color="#91a9c5"; style=rounded;
+  a1 [label="Выбрать дисциплину"];
+  a2 [label="Перебрать назначения\nдисциплины студентам"];
+  a3 [label="Найти результат\nпо студенту и семестру"];
+  a4 [label="Результат отсутствует\nили оценка 2 / не зачтено?",shape=diamond,fillcolor="#fff3df"];
+  a5 [label="Добавить студента\nв список задолжников"];
+  a6 [label="Вывести список"];
+  a1->a2->a3->a4; a4->a5[label="да"]; a4->a6[label="нет / следующий"];
+ }
+ subgraph cluster2 { label="Выборка № 2 — две последние сессии"; color="#91b99a"; style=rounded;
+  b1 [label="Определить два\nмаксимальных семестра"];
+  b2 [label="Для каждого студента\nпроверить результаты"];
+  b3 [label="Есть результаты в обеих\nсессиях и все оценки ≥ 4?",shape=diamond,fillcolor="#fff3df"];
+  b4 [label="Добавить студента\nв группу"];
+  b5 [label="Вывести группы\nи списки студентов"];
+  b1->b2->b3; b3->b4[label="да"]; b3->b5[label="после перебора"];
+ }
+ subgraph cluster3 { label="Выборка № 3 — ведомость по дисциплине"; color="#c3a77f"; style=rounded;
+  c1 [label="Выбрать дисциплину"];
+  c2 [label="Отобрать записи\nпо точному совпадению"];
+  c3 [label="Сортировка по семестру,\nдате и студенту"];
+  c4 [label="Вывод ведомости:\nстудент, группа, преподаватель,\nвид, дата, оценка"];
+  c1->c2->c3->c4;
+ }
+}

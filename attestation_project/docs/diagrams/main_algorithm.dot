@@ -1,0 +1,20 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="white", pad="0.3", nodesep="0.35", ranksep="0.42", fontname="DejaVu Sans", label="Схема алгоритма функционирования программы", labelloc=t, fontsize=18];
+ node [shape=box, style="rounded,filled", fillcolor="#f7f9fc", color="#4c5c70", fontname="DejaVu Sans", fontsize=10, margin="0.14,0.08"];
+ edge [fontname="DejaVu Sans", fontsize=9, color="#48576a", arrowsize=0.8];
+ start [label="Начало", shape=oval, fillcolor="#e9f4e9"];
+ keys [label="Проверка наличия RSA-ключей\nи ввод парольной фразы"];
+ load [label="Открытие зашифрованного файла\nпроверка HMAC → RSA unwrap → AES decrypt"];
+ parse [label="Проверка формата бинарной базы\nи загрузка объектов в память"];
+ menu [label="Отображение главного меню"];
+ choice [label="Выбор пункта меню", shape=diamond, fillcolor="#fff3df"];
+ ops [label="1. Просмотр\n2. Добавление студента\n3. Назначение дисциплины\n4. Добавление результата\n5. Изменение\n6. Удаление\n7–9. Поисковые выборки"];
+ again [label="Возврат к меню"];
+ save [label="Сериализация в памяти\nAES-256-CBC + HMAC\nRSA-OAEP: защита ключа AES"];
+ end [label="Завершение", shape=oval, fillcolor="#f8eaea"];
+ start->keys->load->parse->menu->choice;
+ choice->ops [label="1–9"];
+ ops->again->menu;
+ choice->save [label="0 / Выход"];
+ save->end;
+}

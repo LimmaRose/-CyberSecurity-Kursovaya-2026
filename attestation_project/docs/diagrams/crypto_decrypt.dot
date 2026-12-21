@@ -1,0 +1,12 @@
+digraph Load {
+ graph [rankdir=LR, bgcolor="white", pad="0.20", nodesep="0.30", ranksep="0.38", fontname="DejaVu Sans", label="Расшифрование при открытии базы", labelloc=t, fontsize=22];
+ node [shape=box, style="rounded,filled", fillcolor="#f7f9fc", color="#4c5c70", fontname="DejaVu Sans", fontsize=18, margin="0.16,0.12"];
+ edge [fontname="DejaVu Sans", fontsize=14, color="#48576a", arrowsize=0.9];
+ a [label="Чтение *.enc\n+ RSA-OAEP: восстановить\nмастер-ключ",shape=oval,fillcolor="#e9f4e9"];
+ b [label="Проверить\nHMAC-SHA-256",shape=diamond,fillcolor="#fff3df"];
+ c [label="AES-256-CBC: расшифровать\n+ проверить бинарный формат\n+ загрузить журнал",shape=oval,fillcolor="#e9f4e9"];
+ x [label="Отказ: поврежден файл\nили неверный ключ",fillcolor="#f8eaea"];
+ a->b;
+ b->c [label="HMAC верен"];
+ b->x [label="не совпадает"];
+}
